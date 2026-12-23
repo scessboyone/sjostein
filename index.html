@@ -145,11 +145,11 @@
 <script>
 const bild = (n, alt) => `<img src="img/${n}.jpg?v=3" alt="${alt}">`;
 const P = {
-  mutter: {name:'Mutterstein', preis:40, lager:'', bild:bild('mutter','Mutterstein'),
+  mutter: {name:'Morstein<small class="de">Mutterstein</small>', preis:40, lager:'', bild:bild('mutter','Mutterstein'),
     text:'Lag über 100 Jahre am selben Platz unter den Felsen von Unstad. Er steht sofort sicher und hat eine deutlich ausgeprägte ruhige Seite.', info:'ca. 1–2 kg · mit Zettel aus Solveigs Buch'},
-  laeufer: {name:'Läufer', preis:15, lager:'Nur noch 2 auf Lager', bild:bild('laeufer','Läufer'),
+  laeufer: {name:'Vandrer<small class="de">Läufer</small>', preis:15, lager:'Nur noch 2 auf Lager', bild:bild('laeufer','Läufer'),
     text:'Wurde vom letzten Sturm noch bewegt. Braucht zu Hause 2–3 Tage zum Ankommen. Unser Einstieg.', info:'ca. 200–400 g · mit Zettel aus Solveigs Buch'},
-  paar: {name:'Heimkehr-Paar', preis:52, lager:'', bild:bild('paar','Heimkehr-Paar'),
+  paar: {name:'Hjemkomstparet<small class="de">Heimkehr-Paar</small>', preis:52, lager:'', bild:bild('paar','Heimkehr-Paar'),
     text:'Ein Mutterstein und ein Läufer aus derselben Ebbe. Zum gegenseitigen Verschenken.', info:'zwei Steine · aus derselben Ebbe'},
 };
 const korb = () => JSON.parse(localStorage.korb || '[]');
