@@ -72,6 +72,51 @@
   .spalten{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;max-width:1000px;margin:0 auto 18px;text-align:left}
   .spalten a{display:block}
   footer{background:#1f2d36;color:#cfd6da}
+
+  /* Layout 2 */
+  body{background:#f6f3ec;overflow-x:hidden}
+  main{overflow-x:clip}
+  header{background:#f6f3ecee;backdrop-filter:blur(8px)}
+  h1{font-size:clamp(2.1rem,8vw,3.4rem);letter-spacing:-.01em}
+  h2{font-size:clamp(1.7rem,6vw,2.4rem);text-align:left;margin:56px 0 16px}
+  .hero{background:none;color:#1f2d36;padding:0;text-align:left}
+  .hero .tafel{position:relative;background:#fff;margin:-36px 16px 0;padding:24px 22px 28px;border-radius:18px;box-shadow:0 18px 40px #1f2d3626;max-width:620px}
+  .hero h1,.hero p{padding:0;margin-top:6px}
+  .hero .knopf{background:#1f2d36;color:#fff}
+  .knopf{border-radius:40px;transition:transform .2s,box-shadow .2s}
+  .knopf:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px #1f2d3640}
+  .band{margin:36px -18px 0;background:#00205b;color:#fff;overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg) scale(1.03);padding:10px 0;font:italic 18px Georgia,serif}
+  .band span{display:inline-block;animation:lauf 22s linear infinite}
+  @keyframes lauf{to{transform:translateX(-50%)}}
+  .karte{background:#fff;border-radius:18px;padding:10px 10px 14px;box-shadow:0 6px 20px #1f2d3612;transition:transform .25s,box-shadow .25s}
+  .karte:hover{transform:translateY(-5px);box-shadow:0 16px 32px #1f2d3624}
+  .bild{background:radial-gradient(circle at 50% 42%,#fff 25%,#e7e2d7);border-radius:12px}
+  .bild img{mix-blend-mode:multiply;transition:transform .4s;filter:drop-shadow(0 10px 8px #0003)}
+  .karte:hover .bild img{transform:scale(1.07) rotate(-2deg)}
+  .marke{border-radius:20px;top:18px;left:18px}
+  .knapp{margin:4px 0 10px}
+  .wisch{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:6px 18px 24px;scroll-padding:18px}
+  .wisch .karte{flex:0 0 min(74%,300px);scroll-snap-align:start}
+  .wechsel{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center;margin-top:48px}
+  .wechsel img{width:100%;display:block;border-radius:18px}
+  .wechsel div{position:relative;background:#fff;border-radius:18px;padding:22px;margin:-30px 14px 0;box-shadow:0 12px 30px #1f2d361c}
+  .wechsel.dunkel div{background:#1f2d36;color:#fff}
+  .wechsel h3{font:400 1.7rem Georgia,serif;margin:0 0 6px}
+  .zahlen{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:48px}
+  .zahlen b{display:block;font:400 clamp(2rem,9vw,3.2rem) Georgia,serif;color:#ba0c2f}
+  .schritte{display:grid;gap:14px;counter-reset:s;padding:0;list-style:none}
+  .schritte li{counter-increment:s;background:#fff;border-radius:18px;padding:18px 20px;display:flex;gap:18px;align-items:center;box-shadow:0 6px 20px #1f2d3612}
+  .schritte li::before{content:counter(s);font:400 2.6rem Georgia,serif;color:#ba0c2f}
+  .schritte li:nth-child(even){margin-left:24px}
+  details{background:#fff;border:0;border-radius:14px;padding:14px 18px;margin:10px 0;box-shadow:0 4px 14px #1f2d360f}
+  summary{cursor:pointer;font-weight:600}
+  .zeile{background:#fff;border:0;border-radius:14px;padding:14px 18px;margin:10px 0}
+  .vorteile{border:0;background:#fff;border-radius:18px;padding:18px}
+  .foto{border-radius:18px}
+  footer{margin-top:56px;border-radius:28px 28px 0 0}
+  .auf{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+  .auf.da{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.auf{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -104,14 +149,15 @@ const karte = id => { const p = P[id]; return `<div class="karte"><span class="m
 const rein = id => { setze([...korb(), id]); location.hash = '#/korb'; };
 const raster = (ids = Object.keys(P)) => `<div class="raster">${ids.map(karte).join('')}</div>`;
 const filtern = (knopf, ids) => { document.getElementById('liste').innerHTML = raster(ids.split(',')); document.querySelectorAll('.filter button').forEach(b => b.className = b === knopf ? 'an' : ''); };
-const kachel = (ziel, img, titel, text, link) => `<a class="kachel" href="#/${ziel}"><img src="img/${img}.jpg" alt="${titel}"><h3>${titel}</h3><p>${text}</p><u>${link}</u></a>`;
+const block = (ziel, img, titel, text, link, extra = '') => `<section class="wechsel auf ${extra}"><img src="img/${img}.jpg" alt="${titel}"><div><h3>${titel}</h3><p>${text}</p><a class="knopf" style="${extra ? 'background:#fff;color:#1f2d36' : ''}" href="#/${ziel}">${link}</a></div></section>`;
+const band = `<div class="band" aria-hidden="true"><span>${'Håndplukket i Lofoten ✦ Ekte ankerstein ✦ Takk for besøket ✦ '.repeat(6)}</span></div>`;
 const vorteile = '<div class="vorteile"><span>✓ Von Hand gesammelt</span><span>✓ Ekte fra Lofoten</span><span>✓ Höchstens 600 pro Jahr</span></div>';
 
 const seiten = {
-  '': () => `<div class="hero"><img src="img/bucht.jpg" alt="Die Bucht von Unstad auf den Lofoten"><p class="klein">Sesong 2026/27</p><h1>Ein Stein, der weiß, wo unten ist</h1><p>Ankersteine aus Unstad, seit 1887 zur Heimkehr.</p><a class="knopf" href="#/shop">ZU DEN STEINEN</a></div>${vorteile}<h2>Populære · Beliebt</h2>${raster()}<div class="kacheln">${kachel('geschichte','strand','Die Geschichte','Ein Sturm, ein Boot und ein Stein unter der Ruderbank.','Weiterlesen')}${kachel('aufstellen','flagge','Richtig aufstellen','Norden, Fensterbank, ruhige Seite.','So geht’s')}</div>`,
+  '': () => `<div class="hero"><img src="img/bucht.jpg" alt="Die Bucht von Unstad auf den Lofoten"><div class="tafel"><p class="klein">Sesong 2026/27</p><h1>Ein Stein, der weiß, wo unten ist</h1><p>Ankersteine aus Unstad, seit 1887 zur Heimkehr.</p><a class="knopf" href="#/shop">ZU DEN STEINEN</a></div></div>${band}<h2 class="auf">Populære · Beliebt</h2><div class="wisch auf">${['laeufer','mutter','paar'].map(karte).join('')}</div>${block('geschichte','strand','Die Geschichte','Ein Sturm, ein Boot und ein Stein unter der Ruderbank.','WEITERLESEN')}<div class="zahlen auf"><div><b>1887</b>seit damals</div><div><b>600</b>Steine pro Jahr</div><div><b>1</b>Sammlerin</div></div>${block('aufstellen','flagge','Richtig aufstellen','Norden, Fensterbank, ruhige Seite.','SO GEHT’S','dunkel')}`,
   shop: () => `<h1>Unsere Steine</h1><p>Sesong 2026/27. Jeder Stein ist ein Einzelstück, Form und Farbe weichen ab.</p><div class="filter"><button class="an" onclick="filtern(this,'mutter,laeufer,paar')">Alle</button><button onclick="filtern(this,'laeufer')">Auf Lager</button><button onclick="filtern(this,'mutter,laeufer')">Einzelsteine</button><button onclick="filtern(this,'paar')">Sets</button></div><div id="liste">${raster()}</div>`,
-  geschichte: () => `<h1>Die Geschichte</h1><p>Im Februar 1887 fuhren vier Boote aus Ballstad hinaus und gerieten in einen Sturm. Nur eines kam zurück, das von Einar. Beim Ausräumen fand er unter der Ruderbank einen grauen Stein aus Unstad. Seine Tochter hatte ihn heimlich hineingelegt, „damit das Boot weiß, wo unten ist“.</p><p>Seitdem fuhr in seiner Familie kein Boot mehr ohne Stein hinaus.</p><h2>Die Bucht</h2><img class="foto" src="img/strand.jpg" alt="Die Bucht von Unstad mit Steinen am Ufer"><p>Am Rand der Bucht von Unstad liegen unter den Felsen Steine, die der Frost vor langer Zeit herausgebrochen hat. Das Meer erreicht sie nur bei Sturm, deshalb haben sie ihre Form behalten. <strong>Kein Ankerstein ist rund. Ein runder Stein würde im Boot rollen.</strong></p><h2>Solveig</h2><p>Heute sammelt nur noch Solveig, in dritter Generation. Sie geht bei Ebbe los, ohne Werkzeug und ohne Handschuhe. Sie hat eine Sondererlaubnis und nimmt höchstens 600 Steine im Jahr, „sonst merkt es die Bucht“.</p>`,
-  aufstellen: () => `<h1>Richtig aufstellen</h1><ol><li>Einen ruhigen Platz wählen, zum Beispiel die Fensterbank.</li><li>Den Stein Richtung Norden ausrichten.</li><li>Die ruhige Seite zeigt zum Haus.</li><li>Nie zwei Muttersteine nebeneinander stellen. Die reden nicht miteinander.</li></ol><h2>Die ruhige Seite</h2><p>Das ist die Seite, auf der er von selbst liegen bleibt. Man findet sie, indem man den Stein hinlegt und wartet, bis er nichts mehr macht.</p>`,
+  geschichte: () => `<h1>Die Geschichte</h1><p>Im Februar 1887 fuhren vier Boote aus Ballstad hinaus und gerieten in einen Sturm. Nur eines kam zurück, das von Einar. Beim Ausräumen fand er unter der Ruderbank einen grauen Stein aus Unstad. Seine Tochter hatte ihn heimlich hineingelegt, „damit das Boot weiß, wo unten ist“.</p><p>Seitdem fuhr in seiner Familie kein Boot mehr ohne Stein hinaus.</p><p class="zahlen auf" style="display:block"><b>1887</b></p><h2>Die Bucht</h2><img class="foto" src="img/strand.jpg" alt="Die Bucht von Unstad mit Steinen am Ufer"><p>Am Rand der Bucht von Unstad liegen unter den Felsen Steine, die der Frost vor langer Zeit herausgebrochen hat. Das Meer erreicht sie nur bei Sturm, deshalb haben sie ihre Form behalten. <strong>Kein Ankerstein ist rund. Ein runder Stein würde im Boot rollen.</strong></p><h2>Solveig</h2><p>Heute sammelt nur noch Solveig, in dritter Generation. Sie geht bei Ebbe los, ohne Werkzeug und ohne Handschuhe. Sie hat eine Sondererlaubnis und nimmt höchstens 600 Steine im Jahr, „sonst merkt es die Bucht“.</p>`,
+  aufstellen: () => `<h1>Richtig aufstellen</h1><ol class="schritte"><li>Einen ruhigen Platz wählen, zum Beispiel die Fensterbank.</li><li>Den Stein Richtung Norden ausrichten.</li><li>Die ruhige Seite zeigt zum Haus.</li><li>Nie zwei Muttersteine nebeneinander stellen. Die reden nicht miteinander.</li></ol><h2>Die ruhige Seite</h2><p>Das ist die Seite, auf der er von selbst liegen bleibt. Man findet sie, indem man den Stein hinlegt und wartet, bis er nichts mehr macht.</p>`,
   fragen: () => `<h1>Häufige Fragen</h1>` + [
     ['Ist das nicht einfach ein Stein?','Das sagen am Anfang alle.'],
     ['Woran erkenne ich einen echten?','Am Gewicht.'],
@@ -130,6 +176,8 @@ const seiten = {
 function zeige() {
   const [, name = '', id] = location.hash.split('/');
   document.getElementById('seite').innerHTML = (seiten[name] || seiten[''])(id);
+  const beob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('da'); beob.unobserve(e.target); } }));
+  document.querySelectorAll('.auf').forEach(e => beob.observe(e));
   document.getElementById('zahl').textContent = korb().filter(x => P[x]).length;
   document.querySelectorAll('nav a').forEach(a => a.className = a.hash === '#/' + name ? 'an' : '');
 }
