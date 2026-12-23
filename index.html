@@ -24,11 +24,13 @@
   nav a.an{border-bottom:2px solid #1f2d36}
   main{max-width:900px;margin:auto;padding:0 18px 48px;min-height:60vh}
   h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.25}
-  .hero{background:linear-gradient(#c9d3d8,#eeebe4);margin:0 -18px;padding:44px 20px;text-align:center}
+  .hero{background:linear-gradient(#0005,#0007),url(img/bucht.jpg) center/cover;color:#fff;margin:0 -18px;padding:44px 20px;text-align:center}
   .knopf{display:inline-block;background:#1f2d36;color:#fff;border:0;border-radius:2px;padding:13px 26px;font:600 14px system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}
   .raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
   .bild{background:#f1eee8;aspect-ratio:1;display:grid;place-items:center}
-  .bild svg{width:80%}
+  .bild{background:#fff;border:1px solid #e6e3dc}
+  .bild img{width:100%;height:100%;object-fit:contain}
+  .foto{display:block;width:100%;border-radius:3px;margin:20px 0}
   .preis{font-weight:600}
   .knapp{color:#9a4a2f;font-size:13px}
   .vorteile{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-around;border-block:1px solid #e6e3dc;padding:16px 0;margin:32px 0;font-size:13px}
@@ -53,14 +55,13 @@
 <main id="seite"></main>
 <footer><svg class="flagge" viewBox="0 0 22 16" role="img" aria-label="Norwegische Flagge"><path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/></svg><br>Håndplukket i Lofoten · Takk for besøket!<br>Ankerstein Unstad · Vestvågøy, Lofoten, Norwegen<br>Von Hand gesammelt von September bis März<br>© 2026</footer>
 <script>
-const stein = (d, hell, f) => `<svg viewBox="0 0 150 110" role="img" aria-label="Kantiger Stein"><ellipse cx="78" cy="98" rx="62" ry="6" fill="#0002"/><path d="${d}" fill="${f}"/><path d="${hell}" fill="#fff" opacity=".25"/></svg>`;
-const gross = 'M12 92 28 40 66 12 112 24 140 66 126 96Z', klein = 'M45 94 52 62 80 46 108 66 100 94Z';
+const bild = (n, alt) => `<img src="img/${n}.jpg" alt="${alt}">`;
 const P = {
-  mutter: {name:'Mutterstein', preis:40, lager:'', bild:stein(gross,'M66 12 112 24 92 58 28 40Z','#70767a'),
+  mutter: {name:'Mutterstein', preis:40, lager:'', bild:bild('mutter','Mutterstein'),
     text:'Lag über 100 Jahre am selben Platz unter den Felsen von Unstad. Er steht sofort sicher und hat eine deutlich ausgeprägte ruhige Seite.', info:'ca. 1–2 kg · mit Zettel aus Solveigs Buch'},
-  laeufer: {name:'Läufer', preis:15, lager:'Nur noch 2 auf Lager', bild:stein(klein,'M52 62 80 46 108 66 76 74Z','#7d8481'),
+  laeufer: {name:'Läufer', preis:15, lager:'Nur noch 2 auf Lager', bild:bild('laeufer','Läufer'),
     text:'Wurde vom letzten Sturm noch bewegt. Braucht zu Hause 2–3 Tage zum Ankommen. Unser Einstieg.', info:'ca. 200–400 g · mit Zettel aus Solveigs Buch'},
-  paar: {name:'Heimkehr-Paar', preis:52, lager:'', bild:stein('M8 92 22 48 52 26 82 44 90 92Z M94 94 100 68 120 58 142 76 134 94Z','M52 26 82 44 56 56 22 48Z','#6c7274'),
+  paar: {name:'Heimkehr-Paar', preis:52, lager:'', bild:bild('paar','Heimkehr-Paar'),
     text:'Ein Mutterstein und ein Läufer aus derselben Ebbe. Zum gegenseitigen Verschenken.', info:'zwei Steine · aus derselben Ebbe'},
 };
 const korb = () => JSON.parse(localStorage.korb || '[]');
@@ -70,9 +71,9 @@ const raster = () => `<div class="raster">${Object.keys(P).map(karte).join('')}<
 const vorteile = '<div class="vorteile"><span>✓ Von Hand gesammelt</span><span>✓ Ekte fra Lofoten</span><span>✓ Höchstens 600 pro Jahr</span></div>';
 
 const seiten = {
-  '': () => `<div class="hero"><h1>Ein Stein, der weiß, wo unten ist</h1><p>Ankersteine aus Unstad, seit 1887 zur Heimkehr.</p><a class="knopf" href="#/shop">ZU DEN STEINEN</a></div>${vorteile}<h2>Populære · Beliebt</h2>${raster()}`,
+  '': () => `<div class="hero"><h1>Ein Stein, der weiß, wo unten ist</h1><p>Ankersteine aus Unstad, seit 1887 zur Heimkehr.</p><a class="knopf" href="#/shop">ZU DEN STEINEN</a></div>${vorteile}<h2>Populære · Beliebt</h2>${raster()}<img class="foto" src="img/flagge.jpg" alt="Norwegische Flagge vor einem Fjorddorf">`,
   shop: () => `<h1>Unsere Steine</h1><p>Saison 2026/27. Jeder Stein ist ein Einzelstück, Form und Farbe weichen ab.</p>${raster()}`,
-  geschichte: () => `<h1>Die Geschichte</h1><p>Im Februar 1887 fuhren vier Boote aus Ballstad hinaus und gerieten in einen Sturm. Nur eines kam zurück, das von Einar. Beim Ausräumen fand er unter der Ruderbank einen grauen Stein aus Unstad. Seine Tochter hatte ihn heimlich hineingelegt, „damit das Boot weiß, wo unten ist“.</p><p>Seitdem fuhr in seiner Familie kein Boot mehr ohne Stein hinaus.</p><h2>Die Bucht</h2><p>Am Rand der Bucht von Unstad liegen unter den Felsen Steine, die der Frost vor langer Zeit herausgebrochen hat. Das Meer erreicht sie nur bei Sturm, deshalb haben sie ihre Form behalten. <strong>Kein Ankerstein ist rund. Ein runder Stein würde im Boot rollen.</strong></p><h2>Solveig</h2><p>Heute sammelt nur noch Solveig, in dritter Generation. Sie geht bei Ebbe los, ohne Werkzeug und ohne Handschuhe. Sie hat eine Sondererlaubnis und nimmt höchstens 600 Steine im Jahr, „sonst merkt es die Bucht“.</p>`,
+  geschichte: () => `<h1>Die Geschichte</h1><p>Im Februar 1887 fuhren vier Boote aus Ballstad hinaus und gerieten in einen Sturm. Nur eines kam zurück, das von Einar. Beim Ausräumen fand er unter der Ruderbank einen grauen Stein aus Unstad. Seine Tochter hatte ihn heimlich hineingelegt, „damit das Boot weiß, wo unten ist“.</p><p>Seitdem fuhr in seiner Familie kein Boot mehr ohne Stein hinaus.</p><h2>Die Bucht</h2><img class="foto" src="img/strand.jpg" alt="Die Bucht von Unstad mit Steinen am Ufer"><p>Am Rand der Bucht von Unstad liegen unter den Felsen Steine, die der Frost vor langer Zeit herausgebrochen hat. Das Meer erreicht sie nur bei Sturm, deshalb haben sie ihre Form behalten. <strong>Kein Ankerstein ist rund. Ein runder Stein würde im Boot rollen.</strong></p><h2>Solveig</h2><p>Heute sammelt nur noch Solveig, in dritter Generation. Sie geht bei Ebbe los, ohne Werkzeug und ohne Handschuhe. Sie hat eine Sondererlaubnis und nimmt höchstens 600 Steine im Jahr, „sonst merkt es die Bucht“.</p>`,
   aufstellen: () => `<h1>Richtig aufstellen</h1><ol><li>Einen ruhigen Platz wählen, zum Beispiel die Fensterbank.</li><li>Den Stein Richtung Norden ausrichten.</li><li>Die ruhige Seite zeigt zum Haus.</li><li>Nie zwei Muttersteine nebeneinander stellen. Die reden nicht miteinander.</li></ol><h2>Die ruhige Seite</h2><p>Das ist die Seite, auf der er von selbst liegen bleibt. Man findet sie, indem man den Stein hinlegt und wartet, bis er nichts mehr macht.</p>`,
   fragen: () => `<h1>Häufige Fragen</h1>` + [
     ['Ist das nicht einfach ein Stein?','Das sagen am Anfang alle.'],
