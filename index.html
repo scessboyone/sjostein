@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Heimstein Unstad</title>
+<title>Sjøstein Unstad</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M3 32 9 14 21 5 34 13 37 30Z' fill='%231f2d36'/></svg>">
 <style>
   *{box-sizing:border-box}
@@ -125,14 +125,14 @@
   <div class="kopf">
     <a class="logo" href="#/">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 32 9 14 21 5 34 13 37 30Z" fill="#1f2d36"/><path d="M20 12v18M14 17h12M11 24q9 11 18 0" stroke="#fff" stroke-width="2" fill="none"/></svg>
-      <span>HEIMSTEIN<small>UNSTAD · LOFOTEN</small></span>
+      <span>SJØSTEIN<small>UNSTAD · LOFOTEN</small></span>
     </a>
     <a class="korb" href="#/korb"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2d36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2 11H5zM8 9l3-6M16 9l-3-6M9 13v4M12 13v4M15 13v4"/></svg>Handlekurv<b id="zahl">0</b></a>
   </div>
   <nav><a href="#/">Start</a><a href="#/shop">Steine</a><a href="#/geschichte">Geschichte</a><a href="#/aufstellen">Aufstellen</a><a href="#/fragen">Fragen</a></nav>
 </header>
 <main id="seite"></main>
-<footer><div class="spalten"><div><b>Shop</b><a href="#/shop">Alle Steine</a><a href="#/korb">Handlekurv</a></div><div><b>Über uns</b><a href="#/geschichte">Geschichte</a><a href="#/aufstellen">Aufstellen</a></div><div><b>Kundeservice</b><a href="#/fragen">Häufige Fragen</a><span>Frakt: 4–8 Werktage</span></div></div><svg class="flagge" viewBox="0 0 22 16" role="img" aria-label="Norwegische Flagge"><path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/></svg><br>Håndplukket i Lofoten · Takk for besøket!<br>Heimstein Unstad · Vestvågøy, Lofoten, Norwegen<br>Von Hand gesammelt von September bis März<br>© 2026</footer>
+<footer><div class="spalten"><div><b>Shop</b><a href="#/shop">Alle Steine</a><a href="#/korb">Handlekurv</a></div><div><b>Über uns</b><a href="#/geschichte">Geschichte</a><a href="#/aufstellen">Aufstellen</a></div><div><b>Kundeservice</b><a href="#/fragen">Häufige Fragen</a><span>Frakt: 4–8 Werktage</span></div></div><svg class="flagge" viewBox="0 0 22 16" role="img" aria-label="Norwegische Flagge"><path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/></svg><br>Håndplukket i Lofoten · Takk for besøket!<br>Sjøstein Unstad · Vestvågøy, Lofoten, Norwegen<br>Von Hand gesammelt von September bis März<br>© 2026</footer>
 <script>
 const bild = (n, alt) => `<img src="img/${n}.jpg?v=3" alt="${alt}">`;
 const P = {
@@ -150,20 +150,20 @@ const rein = id => { setze([...korb(), id]); location.hash = '#/korb'; };
 const raster = (ids = Object.keys(P)) => `<div class="raster">${ids.map(karte).join('')}</div>`;
 const filtern = (knopf, ids) => { document.getElementById('liste').innerHTML = raster(ids.split(',')); document.querySelectorAll('.filter button').forEach(b => b.className = b === knopf ? 'an' : ''); };
 const block = (ziel, img, titel, text, link, extra = '') => `<section class="wechsel auf ${extra}"><img src="img/${img}.jpg" alt="${titel}"><div><h3>${titel}</h3><p>${text}</p><a class="knopf" style="${extra ? 'background:#fff;color:#1f2d36' : ''}" href="#/${ziel}">${link}</a></div></section>`;
-const band = `<div class="band" aria-hidden="true"><span>${'Håndplukket i Lofoten ✦ Ekte heimstein ✦ Takk for besøket ✦ '.repeat(6)}</span></div>`;
+const band = `<div class="band" aria-hidden="true"><span>${'Håndplukket i Lofoten ✦ Ekte sjøstein ✦ Takk for besøket ✦ '.repeat(6)}</span></div>`;
 const vorteile = '<div class="vorteile"><span>✓ Von Hand gesammelt</span><span>✓ Ekte fra Lofoten</span><span>✓ Höchstens 600 pro Jahr</span></div>';
 
 const seiten = {
-  '': () => `<div class="hero"><img src="img/bucht.jpg" alt="Die Bucht von Unstad auf den Lofoten"><div class="tafel"><p class="klein">Sesong 2026/27</p><h1>Ein Stein, der weiß, wo unten ist</h1><p>Heimsteine aus Unstad, seit 1887 zur Heimkehr.</p><a class="knopf" href="#/shop">ZU DEN STEINEN</a></div></div>${band}<h2 class="auf">Populære · Beliebt</h2><div class="wisch auf">${['laeufer','mutter','paar'].map(karte).join('')}</div>${block('geschichte','strand','Die Geschichte','Ein Sturm, ein Boot und ein Stein unter der Ruderbank.','WEITERLESEN')}<div class="zahlen auf"><div><b>1887</b>seit damals</div><div><b>600</b>Steine pro Jahr</div><div><b>1</b>Sammlerin</div></div>${block('aufstellen','flagge','Richtig aufstellen','Norden, Fensterbank, ruhige Seite.','SO GEHT’S','dunkel')}`,
+  '': () => `<div class="hero"><img src="img/bucht.jpg" alt="Die Bucht von Unstad auf den Lofoten"><div class="tafel"><p class="klein">Sesong 2026/27</p><h1>Ein Stein, der weiß, wo unten ist</h1><p>Sjøsteine aus Unstad, seit 1887 zur Heimkehr.</p><a class="knopf" href="#/shop">ZU DEN STEINEN</a></div></div>${band}<h2 class="auf">Populære · Beliebt</h2><div class="wisch auf">${['laeufer','mutter','paar'].map(karte).join('')}</div>${block('geschichte','strand','Die Geschichte','Ein Sturm, ein Boot und ein Stein unter der Ruderbank.','WEITERLESEN')}<div class="zahlen auf"><div><b>1887</b>seit damals</div><div><b>600</b>Steine pro Jahr</div><div><b>1</b>Sammlerin</div></div>${block('aufstellen','flagge','Richtig aufstellen','Norden, Fensterbank, ruhige Seite.','SO GEHT’S','dunkel')}`,
   shop: () => `<h1>Unsere Steine</h1><p>Sesong 2026/27. Jeder Stein ist ein Einzelstück, Form und Farbe weichen ab.</p><div class="filter"><button class="an" onclick="filtern(this,'mutter,laeufer,paar')">Alle</button><button onclick="filtern(this,'laeufer')">Auf Lager</button><button onclick="filtern(this,'mutter,laeufer')">Einzelsteine</button><button onclick="filtern(this,'paar')">Sets</button></div><div id="liste">${raster()}</div>`,
-  geschichte: () => `<h1>Die Geschichte</h1><p>Im Februar 1887 fuhren vier Boote aus Ballstad hinaus und gerieten in einen Sturm. Nur eines kam zurück, das von Einar. Beim Ausräumen fand er unter der Ruderbank einen grauen Stein aus Unstad. Seine Tochter hatte ihn heimlich hineingelegt, „damit das Boot weiß, wo unten ist“.</p><p>Seitdem fuhr in seiner Familie kein Boot mehr ohne Stein hinaus.</p><p class="zahlen auf" style="display:block"><b>1887</b></p><h2>Die Bucht</h2><img class="foto" src="img/strand.jpg" alt="Die Bucht von Unstad mit Steinen am Ufer"><p>Am Rand der Bucht von Unstad liegen unter den Felsen Steine, die der Frost vor langer Zeit herausgebrochen hat. Das Meer erreicht sie nur bei Sturm, deshalb haben sie ihre Form behalten. <strong>Kein Heimstein ist rund. Ein runder Stein würde im Boot rollen.</strong></p><h2>Solveig</h2><p>Heute sammelt nur noch Solveig, in dritter Generation. Sie geht bei Ebbe los, ohne Werkzeug und ohne Handschuhe. Sie hat eine Sondererlaubnis und nimmt höchstens 600 Steine im Jahr, „sonst merkt es die Bucht“.</p>`,
+  geschichte: () => `<h1>Die Geschichte</h1><p>Im Februar 1887 fuhren vier Boote aus Ballstad hinaus und gerieten in einen Sturm. Nur eines kam zurück, das von Einar. Beim Ausräumen fand er unter der Ruderbank einen grauen Stein aus Unstad. Seine Tochter hatte ihn heimlich hineingelegt, „damit das Boot weiß, wo unten ist“.</p><p>Seitdem fuhr in seiner Familie kein Boot mehr ohne Stein hinaus.</p><p class="zahlen auf" style="display:block"><b>1887</b></p><h2>Die Bucht</h2><img class="foto" src="img/strand.jpg" alt="Die Bucht von Unstad mit Steinen am Ufer"><p>Am Rand der Bucht von Unstad liegen unter den Felsen Steine, die der Frost vor langer Zeit herausgebrochen hat. Das Meer erreicht sie nur bei Sturm, deshalb haben sie ihre Form behalten. <strong>Kein Sjøstein ist rund. Ein runder Stein würde im Boot rollen.</strong></p><h2>Solveig</h2><p>Heute sammelt nur noch Solveig, in dritter Generation. Sie geht bei Ebbe los, ohne Werkzeug und ohne Handschuhe. Sie hat eine Sondererlaubnis und nimmt höchstens 600 Steine im Jahr, „sonst merkt es die Bucht“.</p>`,
   aufstellen: () => `<h1>Richtig aufstellen</h1><ol class="schritte"><li>Einen ruhigen Platz wählen, zum Beispiel die Fensterbank.</li><li>Den Stein Richtung Norden ausrichten.</li><li>Die ruhige Seite zeigt zum Haus.</li><li>Nie zwei Muttersteine nebeneinander stellen. Die reden nicht miteinander.</li></ol><h2>Die ruhige Seite</h2><p>Das ist die Seite, auf der er von selbst liegen bleibt. Man findet sie, indem man den Stein hinlegt und wartet, bis er nichts mehr macht.</p>`,
   fragen: () => `<h1>Häufige Fragen</h1>` + [
     ['Ist das nicht einfach ein Stein?','Das sagen am Anfang alle.'],
     ['Woran erkenne ich einen echten?','Am Gewicht.'],
     ['Warum ist meiner nicht rund?','Zum Glück. Die runden sind die Fälschungen.'],
     ['Darf man die überhaupt sammeln?','Solveig hat eine Sondererlaubnis, deshalb gibt es so wenige.'],
-    ['Kann ich mir selbst einen kaufen?','Einen Heimstein kauft man nie für sich selbst. Man bekommt ihn.'],
+    ['Kann ich mir selbst einen kaufen?','Einen Sjøstein kauft man nie für sich selbst. Man bekommt ihn.'],
     ['Wie trage ich ihn?','Mit beiden Händen.'],
     ['Wann kommt Nachschub?','Ab März führen wir eine neue Liste.'],
   ].map(([f,a]) => `<details><summary>${f}</summary><p>${a}</p></details>`).join(''),
