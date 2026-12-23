@@ -38,6 +38,40 @@
   .zeile button{background:none;border:0;text-decoration:underline;cursor:pointer;color:#666}
   details{border-bottom:1px solid #e6e3dc;padding:12px 0}
   footer{background:#f1eee8;text-align:center;font-size:13px;padding:28px 18px;color:#55606a}
+  body{background:#faf9f6}
+  header{z-index:5}
+  nav{gap:4px 20px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+  main{max-width:1040px}
+  h1{font-size:2rem;margin:28px 0 8px}
+  h2{font-size:1.5rem;margin:44px 0 16px;text-align:center}
+  .hero{margin:0 -18px;background:#1f2d36;color:#fff;text-align:center;padding:0 0 32px}
+  .hero img{display:block;width:100%;height:auto}
+  .hero h1,.hero p{padding:0 20px}
+  .hero .knopf{background:#fff;color:#1f2d36}
+  .klein{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+  .raster{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:22px 14px}
+  .karte{display:flex;flex-direction:column;position:relative}
+  .karte .bild{margin-bottom:10px}
+  .karte .knopf{margin-top:auto;padding:10px;text-align:center;font-size:12px}
+  .knopf.hell{background:none;color:#1f2d36;border:1px solid #1f2d36}
+  .marke{position:absolute;top:8px;left:8px;background:#1f2d36;color:#fff;font-size:10px;letter-spacing:.1em;padding:3px 8px;z-index:1}
+  .marke.rot{background:#ba0c2f}
+  .bild{border:0;border-radius:4px;overflow:hidden}
+  .kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:44px}
+  .kachel{background:#fff;border:1px solid #e6e3dc;border-radius:4px;overflow:hidden;text-align:center;padding-bottom:18px}
+  .kachel img{display:block;width:100%;height:auto}
+  .kachel h3{font:400 1.3rem Georgia,serif;margin:14px 0 4px}
+  .kachel p{margin:0 16px 8px}
+  .kachel u{font-size:13px}
+  .filter{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  .filter button{border:1px solid #cfcabf;background:#fff;border-radius:30px;padding:7px 16px;cursor:pointer;color:#1f2d36}
+  .filter button.an{background:#1f2d36;color:#fff}
+  .produkt{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+  .produkt h1{margin-top:0}
+  .produkt .knopf{width:100%}
+  .spalten{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;max-width:1000px;margin:0 auto 18px;text-align:left}
+  .spalten a{display:block}
+  footer{background:#1f2d36;color:#cfd6da}
 </style>
 </head>
 <body>
@@ -53,7 +87,7 @@
   <nav><a href="#/">Start</a><a href="#/shop">Steine</a><a href="#/geschichte">Geschichte</a><a href="#/aufstellen">Aufstellen</a><a href="#/fragen">Fragen</a></nav>
 </header>
 <main id="seite"></main>
-<footer><svg class="flagge" viewBox="0 0 22 16" role="img" aria-label="Norwegische Flagge"><path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/></svg><br>Håndplukket i Lofoten · Takk for besøket!<br>Ankerstein Unstad · Vestvågøy, Lofoten, Norwegen<br>Von Hand gesammelt von September bis März<br>© 2026</footer>
+<footer><div class="spalten"><div><b>Shop</b><a href="#/shop">Alle Steine</a><a href="#/korb">Handlekurv</a></div><div><b>Über uns</b><a href="#/geschichte">Geschichte</a><a href="#/aufstellen">Aufstellen</a></div><div><b>Kundeservice</b><a href="#/fragen">Häufige Fragen</a><span>Frakt: 4–8 Werktage</span></div></div><svg class="flagge" viewBox="0 0 22 16" role="img" aria-label="Norwegische Flagge"><path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/></svg><br>Håndplukket i Lofoten · Takk for besøket!<br>Ankerstein Unstad · Vestvågøy, Lofoten, Norwegen<br>Von Hand gesammelt von September bis März<br>© 2026</footer>
 <script>
 const bild = (n, alt) => `<img src="img/${n}.jpg" alt="${alt}">`;
 const P = {
@@ -66,13 +100,16 @@ const P = {
 };
 const korb = () => JSON.parse(localStorage.korb || '[]');
 const setze = k => { localStorage.korb = JSON.stringify(k); zeige(); };
-const karte = id => `<a href="#/stein/${id}"><div class="bild">${P[id].bild}</div><div>${P[id].name}</div><div class="preis">${P[id].preis} €</div><div class="knapp">${P[id].lager || 'Ausverkauft'}</div></a>`;
-const raster = () => `<div class="raster">${Object.keys(P).map(karte).join('')}</div>`;
+const karte = id => { const p = P[id]; return `<div class="karte"><span class="marke${p.lager ? ' rot' : ''}">${p.lager ? 'NUR NOCH 2' : 'UTSOLGT'}</span><a href="#/stein/${id}"><div class="bild">${p.bild}</div><div>${p.name}</div><div class="preis">${p.preis} €</div><p class="knapp">${p.lager || 'Ausverkauft'}</p></a>${p.lager ? `<button class="knopf" onclick="rein('${id}')">IN DEN WARENKORB</button>` : `<a class="knopf hell" href="#/stein/${id}">ANSEHEN</a>`}</div>`; };
+const rein = id => { setze([...korb(), id]); location.hash = '#/korb'; };
+const raster = (ids = Object.keys(P)) => `<div class="raster">${ids.map(karte).join('')}</div>`;
+const filtern = (knopf, ids) => { document.getElementById('liste').innerHTML = raster(ids.split(',')); document.querySelectorAll('.filter button').forEach(b => b.className = b === knopf ? 'an' : ''); };
+const kachel = (ziel, img, titel, text, link) => `<a class="kachel" href="#/${ziel}"><img src="img/${img}.jpg" alt="${titel}"><h3>${titel}</h3><p>${text}</p><u>${link}</u></a>`;
 const vorteile = '<div class="vorteile"><span>✓ Von Hand gesammelt</span><span>✓ Ekte fra Lofoten</span><span>✓ Höchstens 600 pro Jahr</span></div>';
 
 const seiten = {
-  '': () => `<div class="hero"><h1>Ein Stein, der weiß, wo unten ist</h1><p>Ankersteine aus Unstad, seit 1887 zur Heimkehr.</p><a class="knopf" href="#/shop">ZU DEN STEINEN</a></div>${vorteile}<h2>Populære · Beliebt</h2>${raster()}<img class="foto" src="img/flagge.jpg" alt="Norwegische Flagge vor einem Fjorddorf">`,
-  shop: () => `<h1>Unsere Steine</h1><p>Saison 2026/27. Jeder Stein ist ein Einzelstück, Form und Farbe weichen ab.</p>${raster()}`,
+  '': () => `<div class="hero"><img src="img/bucht.jpg" alt="Die Bucht von Unstad auf den Lofoten"><p class="klein">Sesong 2026/27</p><h1>Ein Stein, der weiß, wo unten ist</h1><p>Ankersteine aus Unstad, seit 1887 zur Heimkehr.</p><a class="knopf" href="#/shop">ZU DEN STEINEN</a></div>${vorteile}<h2>Populære · Beliebt</h2>${raster()}<div class="kacheln">${kachel('geschichte','strand','Die Geschichte','Ein Sturm, ein Boot und ein Stein unter der Ruderbank.','Weiterlesen')}${kachel('aufstellen','flagge','Richtig aufstellen','Norden, Fensterbank, ruhige Seite.','So geht’s')}</div>`,
+  shop: () => `<h1>Unsere Steine</h1><p>Sesong 2026/27. Jeder Stein ist ein Einzelstück, Form und Farbe weichen ab.</p><div class="filter"><button class="an" onclick="filtern(this,'mutter,laeufer,paar')">Alle</button><button onclick="filtern(this,'laeufer')">Auf Lager</button><button onclick="filtern(this,'mutter,laeufer')">Einzelsteine</button><button onclick="filtern(this,'paar')">Sets</button></div><div id="liste">${raster()}</div>`,
   geschichte: () => `<h1>Die Geschichte</h1><p>Im Februar 1887 fuhren vier Boote aus Ballstad hinaus und gerieten in einen Sturm. Nur eines kam zurück, das von Einar. Beim Ausräumen fand er unter der Ruderbank einen grauen Stein aus Unstad. Seine Tochter hatte ihn heimlich hineingelegt, „damit das Boot weiß, wo unten ist“.</p><p>Seitdem fuhr in seiner Familie kein Boot mehr ohne Stein hinaus.</p><h2>Die Bucht</h2><img class="foto" src="img/strand.jpg" alt="Die Bucht von Unstad mit Steinen am Ufer"><p>Am Rand der Bucht von Unstad liegen unter den Felsen Steine, die der Frost vor langer Zeit herausgebrochen hat. Das Meer erreicht sie nur bei Sturm, deshalb haben sie ihre Form behalten. <strong>Kein Ankerstein ist rund. Ein runder Stein würde im Boot rollen.</strong></p><h2>Solveig</h2><p>Heute sammelt nur noch Solveig, in dritter Generation. Sie geht bei Ebbe los, ohne Werkzeug und ohne Handschuhe. Sie hat eine Sondererlaubnis und nimmt höchstens 600 Steine im Jahr, „sonst merkt es die Bucht“.</p>`,
   aufstellen: () => `<h1>Richtig aufstellen</h1><ol><li>Einen ruhigen Platz wählen, zum Beispiel die Fensterbank.</li><li>Den Stein Richtung Norden ausrichten.</li><li>Die ruhige Seite zeigt zum Haus.</li><li>Nie zwei Muttersteine nebeneinander stellen. Die reden nicht miteinander.</li></ol><h2>Die ruhige Seite</h2><p>Das ist die Seite, auf der er von selbst liegen bleibt. Man findet sie, indem man den Stein hinlegt und wartet, bis er nichts mehr macht.</p>`,
   fragen: () => `<h1>Häufige Fragen</h1>` + [
@@ -84,7 +121,7 @@ const seiten = {
     ['Wie trage ich ihn?','Mit beiden Händen.'],
     ['Wann kommt Nachschub?','Ab März führen wir eine neue Liste.'],
   ].map(([f,a]) => `<details><summary>${f}</summary><p>${a}</p></details>`).join(''),
-  stein: id => { const p = P[id]; return !p ? seiten.shop() : `<p><a href="#/shop">← Alle Steine</a></p><div class="raster"><div class="bild">${p.bild}</div><div><h1>${p.name}</h1><p class="preis">${p.preis} €</p><p class="knapp">${p.lager || 'Ausverkauft'}</p><p>${p.text}</p>${p.lager ? `<button class="knopf" onclick="setze([...korb(),'${id}']);location.hash='#/korb'">IN DEN WARENKORB</button>` : '<p>Wieder ab März.</p>'}<p><small>${p.info}</small></p></div></div>`; },
+  stein: id => { const p = P[id]; return !p ? seiten.shop() : `<p><a href="#/shop">← Alle Steine</a></p><div class="produkt"><div class="bild">${p.bild}</div><div><h1>${p.name}</h1><p class="preis">${p.preis} € <small>inkl. MVA</small></p><p class="knapp">${p.lager || 'Ausverkauft'}</p><p>${p.text}</p>${p.lager ? `<button class="knopf" onclick="rein('${id}')">IN DEN WARENKORB</button>` : '<button class="knopf hell" disabled>UTSOLGT · WIEDER AB MÄRZ</button>'}<details open><summary>Details</summary><p>${p.info}</p></details><details><summary>Frakt · Versand</summary><p>Versand aus Norwegen in 4–8 Werktagen, ab 50 € gratis.</p></details><details><summary>Aufstellen</summary><p>Richtung Norden, die ruhige Seite zum Haus.</p></details></div></div><h2>Das passt dazu</h2>${raster(Object.keys(P).filter(x => x !== id))}`; },
   korb: () => { const k = korb().filter(id => P[id]); return `<h1>Handlekurv <small>· Warenkorb</small></h1>` + (!k.length ? '<p>Handlekurven er tom. Dein Warenkorb ist leer.</p><a class="knopf" href="#/shop">ZU DEN STEINEN</a>' :
     k.map((id,i) => `<div class="zeile"><span>${P[id].name}</span><span>${P[id].preis} € <button onclick="setze(korb().filter((_,j)=>j!==${i}))">entfernen</button></span></div>`).join('') +
     `<div class="zeile preis"><span>Summe</span><span>${k.reduce((s,id) => s + P[id].preis, 0)} €</span></div><p><button class="knopf" onclick="this.textContent='KASSE GESCHLOSSEN – SAISON AUSVERKAUFT'">ZUR KASSE</button></p>`); },
