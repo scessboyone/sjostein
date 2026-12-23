@@ -4,76 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ankersteine aus Unstad</title>
+<title>Ankerstein Unstad</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M3 32 9 14 21 5 34 13 37 30Z' fill='%231f2d36'/></svg>">
 <style>
-  body{margin:0;background:#f6f4ef;color:#2b2e30;font:18px/1.65 Georgia,serif}
-  header{background:#2f3a40;color:#f6f4ef;text-align:center;padding:48px 20px}
-  h1{margin:0 0 8px;font-weight:400;font-size:2rem;line-height:1.2}
-  h2{font-weight:400;border-bottom:1px solid #cfc9bd;padding-bottom:6px;margin-top:48px}
-  main{max-width:620px;margin:auto;padding:0 20px 40px}
-  .klein{font:13px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-  .karte{background:#fff;border:1px solid #e2ddd2;border-radius:6px;padding:20px;margin:16px 0;text-align:center}
-  svg{width:150px;height:110px}
-  .aus{display:inline-block;border:1px solid #8a3b2e;color:#8a3b2e;padding:2px 10px}
-  button{display:block;width:100%;padding:14px;background:#2f3a40;color:#fff;border:0;border-radius:4px;font:16px system-ui,sans-serif}
-  footer{text-align:center;color:#666;padding:24px}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#1f2d36;font:16px/1.6 system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .leiste{background:#1f2d36;color:#fff;text-align:center;font-size:12px;letter-spacing:.08em;padding:7px}
+  header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e6e3dc}
+  .kopf{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+  .logo{display:flex;gap:9px;align-items:center;font:600 19px/1 Georgia,serif;letter-spacing:.14em}
+  .logo svg{width:34px;height:34px}
+  .logo small{display:block;font:10px system-ui,sans-serif;letter-spacing:.35em;margin-top:4px}
+  .korb{font-size:14px}
+  .korb b{background:#1f2d36;color:#fff;border-radius:20px;padding:1px 8px;margin-left:4px}
+  nav{display:flex;justify-content:center;gap:18px;padding:0 12px 10px;font-size:14px;flex-wrap:wrap}
+  nav a.an{border-bottom:2px solid #1f2d36}
+  main{max-width:900px;margin:auto;padding:0 18px 48px;min-height:60vh}
+  h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.25}
+  .hero{background:linear-gradient(#c9d3d8,#eeebe4);margin:0 -18px;padding:44px 20px;text-align:center}
+  .knopf{display:inline-block;background:#1f2d36;color:#fff;border:0;border-radius:2px;padding:13px 26px;font:600 14px system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}
+  .raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .bild{background:#f1eee8;aspect-ratio:1;display:grid;place-items:center}
+  .bild svg{width:80%}
+  .preis{font-weight:600}
+  .knapp{color:#9a4a2f;font-size:13px}
+  .vorteile{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-around;border-block:1px solid #e6e3dc;padding:16px 0;margin:32px 0;font-size:13px}
+  .zeile{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e6e3dc;padding:12px 0}
+  .zeile button{background:none;border:0;text-decoration:underline;cursor:pointer;color:#666}
+  details{border-bottom:1px solid #e6e3dc;padding:12px 0}
+  footer{background:#f1eee8;text-align:center;font-size:13px;padding:28px 18px;color:#55606a}
 </style>
 </head>
 <body>
+<div class="leiste">FRI FRAKT · Kostenloser Versand aus Norwegen ab 50 €</div>
 <header>
-  <div class="klein">Lofoten · Vestvågøy</div>
-  <h1>Ankersteine aus Unstad</h1>
-  <p>Von Hand gesammelt. Saison ausverkauft.</p>
+  <div class="kopf">
+    <a class="logo" href="#/">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 32 9 14 21 5 34 13 37 30Z" fill="#1f2d36"/><path d="M20 12v18M14 17h12M11 24q9 11 18 0" stroke="#fff" stroke-width="2" fill="none"/></svg>
+      <span>ANKERSTEIN<small>UNSTAD · LOFOTEN</small></span>
+    </a>
+    <a class="korb" href="#/korb">Warenkorb<b id="zahl">0</b></a>
+  </div>
+  <nav><a href="#/">Start</a><a href="#/shop">Steine</a><a href="#/geschichte">Geschichte</a><a href="#/pflege">Pflege</a><a href="#/fragen">Fragen</a></nav>
 </header>
-<main>
-  <h2>Die Bucht</h2>
-  <p>Unstad ist eine kleine Bucht mitten auf den Lofoten. Draußen kennt man sie wegen der Wellen. Am Rand liegen unter den Felsen Steine, die der Frost vor langer Zeit herausgebrochen hat. Das Meer erreicht sie nur bei Sturm, deshalb haben sie ihre Form behalten.</p>
-  <p><strong>Kein Ankerstein ist rund. Ein runder Stein würde im Boot rollen.</strong></p>
+<main id="seite"></main>
+<footer>Ankerstein Unstad · Vestvågøy, Lofoten, Norwegen<br>Von Hand gesammelt von September bis März<br>© 2026</footer>
+<script>
+const stein = (d, hell, f) => `<svg viewBox="0 0 150 110" role="img" aria-label="Kantiger Stein"><ellipse cx="78" cy="98" rx="62" ry="6" fill="#0002"/><path d="${d}" fill="${f}"/><path d="${hell}" fill="#fff" opacity=".25"/></svg>`;
+const gross = 'M12 92 28 40 66 12 112 24 140 66 126 96Z', klein = 'M45 94 52 62 80 46 108 66 100 94Z';
+const P = {
+  mutter: {name:'Mutterstein', preis:40, lager:'', bild:stein(gross,'M66 12 112 24 92 58 28 40Z','#70767a'),
+    text:'Lag über 100 Jahre am selben Platz unter den Felsen von Unstad. Er steht sofort sicher und hat eine deutlich ausgeprägte ruhige Seite.', info:'ca. 1–2 kg · nummeriert · mit Zettel aus Solveigs Buch'},
+  laeufer: {name:'Läufer', preis:15, lager:'Nur noch 2 auf Lager', bild:stein(klein,'M52 62 80 46 108 66 76 74Z','#7d8481'),
+    text:'Wurde vom letzten Sturm noch bewegt. Braucht zu Hause 2–3 Tage zum Ankommen. Unser Einstieg.', info:'ca. 200–400 g · nummeriert · mit Zettel aus Solveigs Buch'},
+  paar: {name:'Heimkehr-Paar', preis:52, lager:'', bild:stein('M8 92 22 48 52 26 82 44 90 92Z M94 94 100 68 120 58 142 76 134 94Z','M52 26 82 44 56 56 22 48Z','#6c7274'),
+    text:'Ein Mutterstein und ein Läufer aus derselben Ebbe. Zum gegenseitigen Verschenken.', info:'zwei Steine · fortlaufende Nummern'},
+};
+const korb = () => JSON.parse(localStorage.korb || '[]');
+const setze = k => { localStorage.korb = JSON.stringify(k); zeige(); };
+const karte = id => `<a href="#/stein/${id}"><div class="bild">${P[id].bild}</div><div>${P[id].name}</div><div class="preis">${P[id].preis} €</div><div class="knapp">${P[id].lager || 'Ausverkauft'}</div></a>`;
+const raster = () => `<div class="raster">${Object.keys(P).map(karte).join('')}</div>`;
+const vorteile = '<div class="vorteile"><span>✓ Von Hand gesammelt</span><span>✓ Nummeriert</span><span>✓ Höchstens 600 pro Jahr</span></div>';
 
-  <h2>Einar und der Sturm</h2>
-  <p>Im Februar 1887 fuhren vier Boote aus Ballstad hinaus und gerieten in einen Sturm. Nur eines kam zurück, das von Einar. Beim Ausräumen fand er unter der Ruderbank einen grauen Stein aus Unstad. Seine Tochter hatte ihn heimlich hineingelegt, „damit das Boot weiß, wo unten ist“.</p>
-  <p>Seitdem fuhr in seiner Familie kein Boot mehr ohne Stein hinaus. Nach der Heimkehr kam der Stein auf die Fensterbank, und dort blieb er bis zur nächsten Fahrt.</p>
+const seiten = {
+  '': () => `<div class="hero"><h1>Ein Stein, der weiß, wo unten ist</h1><p>Ankersteine aus Unstad, seit 1887 zur Heimkehr.</p><a class="knopf" href="#/shop">ZU DEN STEINEN</a></div>${vorteile}<h2>Beliebt</h2>${raster()}`,
+  shop: () => `<h1>Unsere Steine</h1><p>Saison 2026/27. Jeder Stein ist ein Einzelstück, Form und Farbe weichen ab.</p>${raster()}`,
+  geschichte: () => `<h1>Die Geschichte</h1><p>Im Februar 1887 fuhren vier Boote aus Ballstad hinaus und gerieten in einen Sturm. Nur eines kam zurück, das von Einar. Beim Ausräumen fand er unter der Ruderbank einen grauen Stein aus Unstad. Seine Tochter hatte ihn heimlich hineingelegt, „damit das Boot weiß, wo unten ist“.</p><p>Seitdem fuhr in seiner Familie kein Boot mehr ohne Stein hinaus.</p><h2>Die Bucht</h2><p>Am Rand der Bucht von Unstad liegen unter den Felsen Steine, die der Frost vor langer Zeit herausgebrochen hat. Das Meer erreicht sie nur bei Sturm, deshalb haben sie ihre Form behalten. <strong>Kein Ankerstein ist rund. Ein runder Stein würde im Boot rollen.</strong></p><h2>Solveig</h2><p>Heute sammelt nur noch Solveig, in dritter Generation. Sie geht bei Ebbe los, ohne Werkzeug und ohne Handschuhe. Sie hat eine Sondererlaubnis und nimmt höchstens 600 Steine im Jahr, „sonst merkt es die Bucht“.</p>`,
+  pflege: () => `<h1>Pflege und Aufstellen</h1><ol><li>Den Stein Richtung Norden ausrichten.</li><li>Mit beiden Händen tragen.</li><li>Nicht in die Spülmaschine geben.</li><li>Nie zwei Muttersteine nebeneinander stellen. Die reden nicht miteinander.</li><li>Einen Ankerstein kauft man nie für sich selbst. Man bekommt ihn.</li></ol><h2>Die ruhige Seite</h2><p>Das ist die Seite, auf der er von selbst liegen bleibt. Man findet sie, indem man den Stein hinlegt und wartet, bis er nichts mehr macht.</p>`,
+  fragen: () => `<h1>Häufige Fragen</h1>` + [
+    ['Ist das nicht einfach ein Stein?','Das sagen am Anfang alle.'],
+    ['Woran erkenne ich einen echten?','Am Gewicht.'],
+    ['Warum ist meiner nicht rund?','Zum Glück. Die runden sind die Fälschungen.'],
+    ['Darf man die überhaupt sammeln?','Solveig hat eine Sondererlaubnis, deshalb gibt es so wenige.'],
+    ['Wann kommt Nachschub?','Ab März führen wir eine neue Liste.'],
+  ].map(([f,a]) => `<details><summary>${f}</summary><p>${a}</p></details>`).join(''),
+  stein: id => { const p = P[id]; return !p ? seiten.shop() : `<p><a href="#/shop">← Alle Steine</a></p><div class="raster"><div class="bild">${p.bild}</div><div><h1>${p.name}</h1><p class="preis">${p.preis} €</p><p class="knapp">${p.lager || 'Ausverkauft'}</p><p>${p.text}</p>${p.lager ? `<button class="knopf" onclick="setze([...korb(),'${id}']);location.hash='#/korb'">IN DEN WARENKORB</button>` : '<p>Wieder ab März.</p>'}<p><small>${p.info}</small></p></div></div>`; },
+  korb: () => { const k = korb().filter(id => P[id]); return `<h1>Warenkorb</h1>` + (!k.length ? '<p>Dein Warenkorb ist leer.</p><a class="knopf" href="#/shop">ZU DEN STEINEN</a>' :
+    k.map((id,i) => `<div class="zeile"><span>${P[id].name}</span><span>${P[id].preis} € <button onclick="setze(korb().filter((_,j)=>j!==${i}))">entfernen</button></span></div>`).join('') +
+    `<div class="zeile preis"><span>Summe</span><span>${k.reduce((s,id) => s + P[id].preis, 0)} €</span></div><p><button class="knopf" onclick="this.textContent='KASSE GESCHLOSSEN – SAISON AUSVERKAUFT'">ZUR KASSE</button></p>`); },
+};
 
-  <h2>Unsere Steine</h2>
-  <div class="karte">
-    <svg viewBox="0 0 150 110" role="img" aria-label="Zeichnung eines großen kantigen Steins">
-      <path d="M12 92 28 40 66 12 112 24 140 66 126 96Z" fill="#7d817f"/>
-      <path d="M66 12 112 24 92 58 28 40Z" fill="#999d99"/>
-      <path d="M92 58 140 66 126 96 70 94Z" fill="#666a69"/>
-    </svg>
-    <h3>Mutterstein · 40 €</h3>
-    <p>Lag über 100 Jahre am selben Platz. Steht sofort sicher.</p>
-    <span class="aus klein">Ausverkauft</span>
-  </div>
-  <div class="karte">
-    <svg viewBox="0 0 150 110" role="img" aria-label="Zeichnung eines kleinen kantigen Steins">
-      <path d="M45 90 52 58 80 44 108 62 100 90Z" fill="#848885"/>
-      <path d="M52 58 80 44 108 62 76 70Z" fill="#a2a6a1"/>
-    </svg>
-    <h3>Läufer · 15 €</h3>
-    <p>Wurde vom letzten Sturm noch bewegt. Braucht 2–3 Tage zum Ankommen.</p>
-    <span class="aus klein">Ausverkauft</span>
-  </div>
-
-  <h2>Solveig</h2>
-  <p>Heute sammelt nur noch Solveig, die in dritter Generation davon lebt. Sie geht zwischen September und März bei Ebbe los, ohne Werkzeug und ohne Handschuhe. Sie hat eine Sondererlaubnis und nimmt höchstens 600 Steine im Jahr, „sonst merkt es die Bucht“. Jeder bekommt eine Nummer in ihrem Buch.</p>
-
-  <h2>Echtheit</h2>
-  <p>Einen echten Ankerstein erkennt man am Gewicht. Er hat eine <em>ruhige Seite</em>, auf der er von selbst liegen bleibt. Man findet sie, indem man den Stein hinlegt und wartet, bis er nichts mehr macht.</p>
-  <p>Runde Steine sind Fälschungen.</p>
-
-  <h2>Pflege und Regeln</h2>
-  <ol>
-    <li>Den Stein Richtung Norden ausrichten.</li>
-    <li>Mit beiden Händen tragen.</li>
-    <li>Nicht in die Spülmaschine geben.</li>
-    <li>Nie zwei Muttersteine nebeneinander stellen. Die reden nicht miteinander.</li>
-    <li>Einen Ankerstein kauft man nie für sich selbst. Man bekommt ihn.</li>
-  </ol>
-
-  <h2>Warteliste</h2>
-  <button type="button" onclick="this.textContent='Die Warteliste ist bis März geschlossen'">Auf die Warteliste</button>
-</main>
-<footer class="klein">Unstad · Lofoten · Norwegen</footer>
+function zeige() {
+  const [, name = '', id] = location.hash.split('/');
+  document.getElementById('seite').innerHTML = (seiten[name] || seiten[''])(id);
+  document.getElementById('zahl').textContent = korb().filter(x => P[x]).length;
+  document.querySelectorAll('nav a').forEach(a => a.className = a.hash === '#/' + name ? 'an' : '');
+}
+addEventListener('hashchange', () => { zeige(); scrollTo(0, 0); });
+zeige();
+</script>
 </body>
 </html>
